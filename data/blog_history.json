@@ -99,6 +99,16 @@
       "format_id": "F4_BRIEFING",
       "theme_id": "forest_mint",
       "blog_category": "건강·접종"
+    },
+    {
+      "date": "2026-11-29",
+      "id": "seed_energy_voucher",
+      "title": "에너지바우처 (동절기 난방비·하절기 냉방비 지원)",
+      "norm_key": "에너지바우처",
+      "file": "blog_posts/2026-11-29_에너지바우처.html",
+      "format_id": "F1_QA",
+      "theme_id": "slate_royal",
+      "blog_category": "살림·생활"
     }
   ]
 }
