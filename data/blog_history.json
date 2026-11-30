@@ -109,6 +109,16 @@
       "format_id": "F1_QA",
       "theme_id": "slate_royal",
       "blog_category": "살림·생활"
+    },
+    {
+      "date": "2026-11-30",
+      "id": "seed_pregnancy_voucher",
+      "title": "국민행복카드 임신·출산 진료비 바우처 지원",
+      "norm_key": "국민행복카드임신출산진료비바우처",
+      "file": "blog_posts/2026-11-30_국민행복카드-임신-출산-진료비-바우처-지원.html",
+      "format_id": "F2_STEP_GUIDE",
+      "theme_id": "navy_editorial",
+      "blog_category": "건강·접종"
     }
   ]
 }
