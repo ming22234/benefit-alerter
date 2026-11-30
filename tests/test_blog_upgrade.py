@@ -6,7 +6,13 @@ from PIL import Image
 from bs4 import BeautifulSoup
 from src.blog_image_generator import THEME_ORDER, generate_benefit_infographic, generate_benefit_thumbnail
 from src.blog_picker import load_blog_history, normalize_benefit_key, pick_candidates, save_blog_history
-from src.daily_blog_generator import FORMAT_ORDER, _format_para_html, build_blog_package_for_today, map_blog_category
+from src.daily_blog_generator import (
+    FORMAT_ORDER,
+    _format_para_html,
+    build_blog_package_for_today,
+    map_blog_category,
+    sanitize_image_name,
+)
 from src.models import BenefitItem
 
 
@@ -148,10 +154,28 @@ def test_five_formats_and_themes_rotate_without_consecutive_repeats(tmp_path: Pa
         assert "&lt;b&gt;" not in html_txt
         assert "&lt;/b&gt;" not in html_txt
         assert "&lt;strong&gt;" not in html_txt
-        visible_text = BeautifulSoup(html_txt, "html.parser").get_text(" ")
+        soup = BeautifulSoup(html_txt, "html.parser")
+        visible_text = soup.get_text(" ")
         assert "<b>" not in visible_text
         assert "</b>" not in visible_text
         assert "**" not in visible_text
+
+        # 본문(#blog-body) 분량 검증: 공백 제외 최소 1,400자 이상 풍부한 본문인지 확인
+        body_node = soup.find(id="blog-body")
+        assert body_node is not None
+        body_text = body_node.get_text(" ")
+        non_space_len = len(re.sub(r"\s+", "", body_text))
+        assert non_space_len >= 1400, f"{pkg['format_id']} 본문 길이 부족: 공백 제외 {non_space_len}자"
+
+        # 이미지 파일명·다운로드명·alt 속성에 gemini/ai/generated 등 AI 키워드 미포함 검증
+        forbidden_re = re.compile(r"(gemini|chatgpt|gpt|claude|openai|generated|imagen|midjourney|dalle)", re.I)
+        assert not forbidden_re.search(pkg["thumb_path"].name)
+        assert not forbidden_re.search(pkg["info_path"].name)
+        for dl_a in soup.find_all("a", attrs={"download": True}):
+            assert not forbidden_re.search(dl_a["download"])
+        for img_tag in soup.find_all("img"):
+            assert not forbidden_re.search(img_tag.get("alt", ""))
+
         bodies.append(re.sub(r"<[^>]+>", " ", html_txt))
 
         with Image.open(pkg["thumb_path"]) as im_t:
@@ -177,4 +201,12 @@ def test_format_para_html_never_exposes_raw_tags_or_markdown():
     assert out == "첫 줄 <strong>에너지바우처</strong> 안내<br>둘째 줄 <strong>핵심 혜택</strong> &amp; 조건"
     assert "&lt;b&gt;" not in out
     assert "**" not in out
+
+
+def test_sanitize_image_name_strips_ai_and_gemini_tokens():
+    assert sanitize_image_name("Gemini_Generated_Image_청년지원") == "청년지원"
+    assert sanitize_image_name("gemini-2.5-flash_에너지바우처_ai_image") == "에너지바우처"
+    assert sanitize_image_name("ChatGPT_AI_생성_국가건강검진") == "국가건강검진"
+    assert sanitize_image_name("Gemini_Generated_Image") == "card"
+
 
