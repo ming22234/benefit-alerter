@@ -3,9 +3,10 @@ from pathlib import Path
 import re
 from PIL import Image
 
+from bs4 import BeautifulSoup
 from src.blog_image_generator import THEME_ORDER, generate_benefit_infographic, generate_benefit_thumbnail
 from src.blog_picker import load_blog_history, normalize_benefit_key, pick_candidates, save_blog_history
-from src.daily_blog_generator import FORMAT_ORDER, build_blog_package_for_today, map_blog_category
+from src.daily_blog_generator import FORMAT_ORDER, _format_para_html, build_blog_package_for_today, map_blog_category
 from src.models import BenefitItem
 
 
@@ -142,8 +143,15 @@ def test_five_formats_and_themes_rotate_without_consecutive_repeats(tmp_path: Pa
         themes.append(pkg["theme_id"])
 
         html_txt = pkg["html_path"].read_text(encoding="utf-8")
-        # 옛 고정 상투구("요즘 물가도 오르고 고정 지출이 늘어나면서") 미포함 검증
+        # 옛 고정 상투구 및 <b> 이중 이스케이프(&lt;b&gt;) 버그 미포함 검증
         assert "요즘 물가도 오르고 고정 지출이 늘어나면서" not in html_txt
+        assert "&lt;b&gt;" not in html_txt
+        assert "&lt;/b&gt;" not in html_txt
+        assert "&lt;strong&gt;" not in html_txt
+        visible_text = BeautifulSoup(html_txt, "html.parser").get_text(" ")
+        assert "<b>" not in visible_text
+        assert "</b>" not in visible_text
+        assert "**" not in visible_text
         bodies.append(re.sub(r"<[^>]+>", " ", html_txt))
 
         with Image.open(pkg["thumb_path"]) as im_t:
@@ -162,3 +170,11 @@ def test_map_blog_category_matches_live_mingtip_tabs():
     assert map_blog_category("폰·행정", "선택약정 25% 통신비 할인") == "폰·행정"
     assert map_blog_category("살림·생활", "에너지바우처 난방비") == "살림·생활"
     assert map_blog_category("청년·적금", "청년도약계좌") == "돈·지원금"
+
+
+def test_format_para_html_never_exposes_raw_tags_or_markdown():
+    out = _format_para_html("첫 줄 <b>에너지바우처</b> 안내\n둘째 줄 **핵심 혜택** & 조건")
+    assert out == "첫 줄 <strong>에너지바우처</strong> 안내<br>둘째 줄 <strong>핵심 혜택</strong> &amp; 조건"
+    assert "&lt;b&gt;" not in out
+    assert "**" not in out
+
