@@ -1,25 +1,13 @@
-📢 <b>[2026-11-30 내 맞춤 혜택 브리핑]</b>
+📢 <b>[2026-12-01 내 맞춤 혜택 브리핑]</b>
 👤 기준: <b>만 32세 · 경기 수원시 영통구</b> (+전국 공통)
 ────────────────────
-
-⏰ <b>2. 마감 임박! 3일 내 종료 (2건)</b>
-
-<b>1. [지자체·교육] 경기청년 역량강화 기회지원 (어학·자격증 비용 지원)</b> <a href="https://apply.jobaba.net">[📄상세안내]</a> <a href="https://apply.jobaba.net/bsns/bsnsListView.do?schBsnsName=%EC%97%AD%EB%9F%89%EA%B0%95%ED%99%94">[⚡신청창구]</a>
-• 🎯 <b>대상</b>: 경기도 거주 19~39세 미취업 청년 (소득 제한 없음, 단기근로자 포함)
-• 💰 <b>혜택</b>: 토익·오픽 등 어학시험, 한국사, 국가기술·전문·공인민간자격증 응시료 및 수강료 연 최대 30만 원 실비 환급
-• 🗓 <b>기간</b>: 2026.05.02 ~ 2026.11.30 (예산 소진 시 시군별 조기 마감) (D-0)
-
-<b>2. [교육·바우처] 문화누리카드 (통합문화이용권)</b> <a href="https://www.mnuri.kr">[📄상세안내]</a> <a href="https://www.mnuri.kr/card/cardMain/cardIssue_step00.do">[⚡신청창구]</a>
-• 🎯 <b>대상</b>: 기초생활수급자 및 차상위계층 (6세 이상)
-• 💰 <b>혜택</b>: 도서·영화·공연·국내여행·체육시설 이용료 1인당 연 15만 원(청소년·생애전환기 최대 16만 원) 바우처 지원
-• 🗓 <b>기간</b>: 매년 2월 1일 ~ 11월 30일 발급 (사용 기한 12월 31일까지, 미사용 잔액 자동 소멸) (D-0)
 
 📌 <b>3. 지금 바로 신청 가능한 혜택 (28건)</b>
 
 <b>1. [살림·생활] 에너지바우처 (동절기 난방비·하절기 냉방비 지원)</b> <a href="https://www.energyv.or.kr">[📄상세안내]</a> <a href="https://www.bokjiro.go.kr">[⚡신청창구]</a>
 • 🎯 <b>대상</b>: 소득기준(생계·의료·주거·교육급여 수급자) 및 세대원 특성기준(노인·영유아·장애인·임산부 등) 충족 가구
 • 💰 <b>혜택</b>: 전기·도시가스·지역난방 요금 차감 또는 등유·LPG·연탄 결제용 바우처 세대원 수별 차등 지급
-• 🗓 <b>기간</b>: 매년 5월 말 ~ 12월 31일 신청 가능 (동절기 바우처 다음 해 5월 말까지 사용) (D-31)
+• 🗓 <b>기간</b>: 매년 5월 말 ~ 12월 31일 신청 가능 (동절기 바우처 다음 해 5월 말까지 사용) (D-30)
 
 <b>2. [청년·적금] 청년도약계좌</b> <a href="https://ylaccount.kinfa.or.kr">[📄상세·신청페이지]</a>
 • 🎯 <b>대상</b>: 만 19~34세 근로·사업소득 청년 (개인소득 연 7,500만 원 이하 &amp; 가구 중위소득 250% 이하)
@@ -89,7 +77,7 @@
 <b>15. [건강·접종] 국가건강검진 무료 대상자 조회 및 연말 검진 예약</b> <a href="https://www.nhis.or.kr">[📄상세·신청페이지]</a>
 • 🎯 <b>대상</b>: 만 20세 이상 건강보험 가입자·피부양자 및 의료급여 수급권자 (짝수해 짝수년생·홀수해 홀수년생, 비사무직 매년)
 • 💰 <b>혜택</b>: 일반건강검진 전액 무료 + 연령별 6대 국가암검진(위·대장·간·유방·자궁경부·폐암) 본인부담 0~10% 지원
-• 🗓 <b>기간</b>: 매년 1월 1일 ~ 12월 31일 (연말 집중 방지를 위해 11월 전 예약 권장, 미수검 시 다음 해 이월 신청 필요) (D-31)
+• 🗓 <b>기간</b>: 매년 1월 1일 ~ 12월 31일 (연말 집중 방지를 위해 11월 전 예약 권장, 미수검 시 다음 해 이월 신청 필요) (D-30)
 
 <b>16. [청년·주거금융] 청년주택드림 청약통장</b> <a href="https://nhuf.molit.go.kr">[📄상세·신청페이지]</a>
 • 🎯 <b>대상</b>: 만 19~34세 무주택 청년 (직전년도 신고소득 연 5,000만 원 이하)
@@ -116,12 +104,18 @@
 • 💰 <b>혜택</b>: 가구 유형·소득에 따라 근로장려금 최대 330만 원, 자녀장려금 부양자녀 1인당 최대 100만 원 현금 지급
 • 🗓 <b>기간</b>: 반기 신청(3월·9월) / 정기 신청(5월) / 기한 후 신청(6월~12월 초) (상시)
 
-🗓️ <b>4. 곧 오픈 예정인 정기 혜택 (1건)</b>
+🗓️ <b>4. 곧 오픈 예정인 정기 혜택 (2건)</b>
 
 <b>1. [지자체·취업] 경기도 청년면접수당</b> <a href="https://thankyou.jobaba.net">[📄상세안내]</a> <a href="https://apply.jobaba.net/bsns/bsnsListView.do?schBsnsName=%EB%A9%B4%EC%A0%91%EC%88%98%EB%8B%B9">[⚡신청창구]</a>
 • 🎯 <b>대상</b>: 경기도 거주 18~39세 청년 중 취업 면접에 참여한 자 (소득·재직·합격 여부 무관)
 • 💰 <b>혜택</b>: 면접 1회당 5만 원, 연 최대 10회(최대 50만 원) 경기도 지역화폐로 지급
 • 🗓 <b>기간</b>: 상·하반기 정기 모집 (잡아바 어플라이 공고 일정 확인)
 
+<b>2. [교육·바우처] 평생교육이용권 (평생교육바우처)</b> <a href="https://www.lllcard.kr">[📄상세·신청페이지]</a>
+• 🎯 <b>대상</b>: 만 19세 이상 성인 중 기초생활수급자·차상위계층 및 지자체 선발 대상자
+• 💰 <b>혜택</b>: 어학·자격증·취미·디지털 평생교육 강좌 수강료 및 교재비 연 35만 원(우수이용자 최대 70만 원) 지원
+• 🗓 <b>기간</b>: 상반기 정기 모집 및 하반기 지자체별 추가 모집
+
 📰 <b>[참고] 최근 발표된 관련 정책 뉴스</b>
-• 베일 벗은 ‘청년미래적금’…청년층 관심 속 신청 시작 <a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE8wNmU3S3VDOUdxSGt5eXEyNkpFZHZTa0E0bVE0N0R4cHZrTmloaTV3U01zUTdZT0IySkdsRUFDeks2X3lmci1yOUlKaVhfRUtKN1QxQUMxZ2hDYWg3bHl2WllGWQ?oc=5">[기사↗]</a>
+• 수원시청소년청년재단, 홍보 기자단 &#x27;청청시그널&#x27; 모집 <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE1iMnBfRVpNWHZSRkIzZ2pMbkpMRXVBdGlYaE1TVGNDVndJLXVnX3VmU3RSeDJ5bVEzMFhxdjJ3QUhDbnBZclVfWG9yUDlUdXFRSC0xVldfLUwxNjUyeUpRSkw1OXpMaVdFcUpmQ0NpMERXeU1zbzg2NtIBeEFVX3lxTE1iMnBfRVpNWHZSRkIzZ2pMbkpMRXVBdGlYaE1TVGNDVndJLXVnX3VmU3RSeDJ5bVEzMFhxdjJ3QUhDbnBZclVfWG9yUDlUdXFRSC0xVldfLUwxNjUyeUpRSkw1OXpMaVdFcUpmQ0NpMERXeU1zbzg2Ng?oc=5">[기사↗]</a>
+• 수원시청소년청년재단 권선청소년청년센터, 2027년 자치기구 및 동아리 신규 참가자 모집 시작 <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQYUs2V05HVi1fMFJ3TE1oVC1Ib0gyT2ZfS09ZOGNSdlJYQkpQUWt3ODIxU2xUV2lLQWFxOHRxZlpBT21hOXJwbWtSTlMtSGhURHhFTmdYM3J3akxmMUx3YTYwdDBkeVYyU2REbmNnZWFwSlF2U1d2cUIxTVBrNUdBYzNCdzMtWFpPa0tna1NRRWJyMEF3SGc?oc=5">[기사↗]</a>

@@ -119,6 +119,16 @@
       "format_id": "F2_STEP_GUIDE",
       "theme_id": "navy_editorial",
       "blog_category": "건강·접종"
+    },
+    {
+      "date": "2026-12-01",
+      "id": "seed_telecom_25_discount",
+      "title": "선택약정 25% 통신비 요금할인 대상 조회 및 신청",
+      "norm_key": "선택약정25통신비요금할인대상및",
+      "file": "blog_posts/2026-12-01_선택약정-25-통신비-요금할인-대상-조회.html",
+      "format_id": "F3_CHECKLIST",
+      "theme_id": "warm_cream",
+      "blog_category": "폰·행정"
     }
   ]
 }
