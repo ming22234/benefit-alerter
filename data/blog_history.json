@@ -129,6 +129,16 @@
       "format_id": "F3_CHECKLIST",
       "theme_id": "warm_cream",
       "blog_category": "폰·행정"
+    },
+    {
+      "date": "2026-12-02",
+      "id": "seed_digital_onnuri",
+      "title": "카드형 · 모바일 디지털 온누리상품권 10% 상시 할인",
+      "norm_key": "카드형모바일디지털온누리상품권10상",
+      "file": "blog_posts/2026-12-02_카드형-모바일-디지털-온누리상품권-10.html",
+      "format_id": "F1_QA",
+      "theme_id": "slate_royal",
+      "blog_category": "폰·행정"
     }
   ]
 }
