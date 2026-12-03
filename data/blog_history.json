@@ -139,6 +139,16 @@
       "format_id": "F1_QA",
       "theme_id": "slate_royal",
       "blog_category": "폰·행정"
+    },
+    {
+      "date": "2026-12-03",
+      "id": "seed_job_seeker_allowance",
+      "title": "국민취업지원제도 구직촉진수당 및 취업지원서비스",
+      "norm_key": "국민취업제도구직촉진수당및취업서비스",
+      "file": "blog_posts/2026-12-03_국민취업지원제도-구직촉진수당-및-취업지원.html",
+      "format_id": "F2_STEP_GUIDE",
+      "theme_id": "warm_cream",
+      "blog_category": "돈·지원금"
     }
   ]
 }
