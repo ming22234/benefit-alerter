@@ -149,6 +149,16 @@
       "format_id": "F2_STEP_GUIDE",
       "theme_id": "warm_cream",
       "blog_category": "돈·지원금"
+    },
+    {
+      "date": "2026-12-04",
+      "id": "seed_jeonse_guarantee_fee",
+      "title": "전세보증금 반환보증 보증료 지원사업",
+      "norm_key": "전세보증금반환보증보증료",
+      "file": "blog_posts/2026-12-04_전세보증금-반환보증-보증료-지원사업.html",
+      "format_id": "F5_TIMING_TIP",
+      "theme_id": "slate_royal",
+      "blog_category": "돈·지원금"
     }
   ]
 }
