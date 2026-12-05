@@ -159,6 +159,16 @@
       "format_id": "F5_TIMING_TIP",
       "theme_id": "slate_royal",
       "blog_category": "돈·지원금"
+    },
+    {
+      "date": "2026-12-05",
+      "id": "seed_kpass_nationwide",
+      "title": "K-패스 (전국 대중교통비 20~53% 환급카드)",
+      "norm_key": "k패스",
+      "file": "blog_posts/2026-12-05_K-패스.html",
+      "format_id": "F3_CHECKLIST",
+      "theme_id": "forest_mint",
+      "blog_category": "살림·생활"
     }
   ]
 }
