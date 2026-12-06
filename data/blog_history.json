@@ -169,6 +169,16 @@
       "format_id": "F3_CHECKLIST",
       "theme_id": "forest_mint",
       "blog_category": "살림·생활"
+    },
+    {
+      "date": "2026-12-06",
+      "id": "seed_flu_pneumo_vaccine",
+      "title": "인플루엔자(독감) · 폐렴구균 국가예방접종 무료 지원",
+      "norm_key": "인플루엔자폐렴구균국가예방접종무료",
+      "file": "blog_posts/2026-12-06_인플루엔자-폐렴구균-국가예방접종-무료-지.html",
+      "format_id": "F2_STEP_GUIDE",
+      "theme_id": "warm_cream",
+      "blog_category": "건강·접종"
     }
   ]
 }
