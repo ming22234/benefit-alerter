@@ -179,6 +179,16 @@
       "format_id": "F2_STEP_GUIDE",
       "theme_id": "warm_cream",
       "blog_category": "건강·접종"
+    },
+    {
+      "date": "2026-12-07",
+      "id": "seed_car_bond_refund",
+      "title": "자동차 미환급 지역개발채권 · 도시철도채권 환급금 조회",
+      "norm_key": "자동차미환급지역개발채권도시철도채권",
+      "file": "blog_posts/2026-12-07_자동차-미환급-지역개발채권-도시철도채권.html",
+      "format_id": "F4_BRIEFING",
+      "theme_id": "slate_royal",
+      "blog_category": "폰·행정"
     }
   ]
 }
