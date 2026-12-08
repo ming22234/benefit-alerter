@@ -189,6 +189,16 @@
       "format_id": "F4_BRIEFING",
       "theme_id": "slate_royal",
       "blog_category": "폰·행정"
+    },
+    {
+      "date": "2026-12-08",
+      "id": "seed_nhis_copay_ceiling_refund",
+      "title": "건강보험 본인부담상한제 초과 의료비 환급금 조회",
+      "norm_key": "건강보험본인부담상한제초과의료비환급",
+      "file": "blog_posts/2026-12-08_건강보험-본인부담상한제-초과-의료비-환급.html",
+      "format_id": "F2_STEP_GUIDE",
+      "theme_id": "warm_cream",
+      "blog_category": "건강·접종"
     }
   ]
 }
