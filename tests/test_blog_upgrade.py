@@ -260,4 +260,52 @@ def test_thumbnail_and_infographic_never_truncate_with_ellipsis(tmp_path: Path):
         assert im.size == (900, 900)
 
 
+def test_seo_title_deduplicates_numbers_and_prioritizes_search_aliases():
+    from src.daily_blog_generator import _build_hashtags, _build_titles
+
+    # 1) 제목에 이미 10%가 들어있으면 '10% 요금 할인'이 중복 삽입되지 않아야 함
+    titles = _build_titles(
+        short_name="카드형 · 모바일 디지털 온누리상품권 10% 상시 할인",
+        amount_highlight="10% 요금 할인",
+        blog_cat="살림·생활",
+        period_text="연중 상시",
+        format_id="F1_QA",
+        short_alias="디지털 온누리상품권 10% 할인",
+        search_aliases=["온누리 모바일 결제", "디지털온누리 할인"],
+    )
+    for t in titles:
+        assert t.count("10%") <= 1, f"제목에 10% 중복 발생: {t}"
+    assert any("온누리 모바일 결제" in t for t in titles)
+
+    # 2) 생활 별칭이 최우선 해시태그로 맨 앞에 배치되어야 함
+    tags = _build_hashtags(
+        short_name="경기청년 기회사다리금융 통장",
+        org="경기도 · 하나은행",
+        blog_cat="돈·지원금",
+        region_label="경기도 (31개 시·군)",
+        search_aliases=["경기도 마이너스 통장", "경기도청년마이너스통장"],
+    )
+    assert tags[0] == "#경기도마이너스통장"
+    assert "#경기도청년마이너스통장" in tags
+
+
+def test_expanded_seed_catalog_loads_and_picks_new_longtail_and_evergreen_topics():
+    from src.collectors.seed_collector import collect_seed_benefits
+
+    seed_path = Path(__file__).resolve().parent.parent / "data" / "annual_calendar.json"
+    items = collect_seed_benefits(seed_path)
+    ids = {it.id for it in items}
+    for req_id in (
+        "seed_gyeonggi_minus_account_guide",
+        "seed_onnuri_mobile_pay_guide",
+        "seed_kpass_refund_check",
+        "seed_haetsal_youth_time",
+        "seed_free_large_appliance_pickup",
+        "seed_moving_checklist_5",
+        "seed_silson24_claim",
+    ):
+        assert req_id in ids
+
+
+
 

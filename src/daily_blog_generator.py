@@ -68,11 +68,11 @@ def sanitize_image_name(raw_name: str, fallback: str = "card") -> str:
 def map_blog_category(item_category: str, title: str) -> str:
     """mingtip 블로그 실제 4대 카테고리(돈·지원금 / 건강·접종 / 살림·생활 / 폰·행정) 정확 매핑"""
     combined = f"{item_category} {title}"
-    if any(k in combined for k in ["건강", "접종", "검진", "백신", "의료", "병원", "치료", "치매", "심리", "마음", "임신"]):
+    if any(k in combined for k in ["건강", "접종", "검진", "백신", "의료", "병원", "치료", "치매", "심리", "마음", "임신", "피부양자", "실손", "실비"]):
         return "건강·접종"
-    if any(k in combined for k in ["모바일", "신분증", "주민등록증", "운전면허", "민원", "등본", "통신", "선택약정", "스마트초이스", "어카운트인포", "채권"]):
+    if any(k in combined for k in ["모바일", "신분증", "주민등록증", "운전면허", "민원", "등본", "통신", "선택약정", "스마트초이스", "어카운트인포", "채권", "알뜰폰"]):
         return "폰·행정"
-    if any(k in combined for k in ["패스", "교통", "전기", "가스", "수도", "난방", "에너지", "탄소중립", "온누리", "가전", "자동차세", "전월세"]):
+    if any(k in combined for k in ["패스", "교통", "전기", "가스", "수도", "난방", "에너지", "탄소중립", "온누리", "가전", "폐가전", "이사", "전입신고", "자동차세", "전월세"]):
         return "살림·생활"
     return "돈·지원금"
 
@@ -132,42 +132,92 @@ def _pick_next_rotation(
     return FORMAT_ORDER[fmt_idx], THEME_ORDER[thm_idx]
 
 
+def _has_overlapping_number(base: str, highlight: str) -> bool:
+    """제목과 혜택 문구에 같은 숫자(예: 10%, 50만 원)가 중복되는지 확인한다."""
+    nums_base = set(re.findall(r"\d[\d,]*(?:\s*만\s*원|원|%)", base or ""))
+    nums_high = set(re.findall(r"\d[\d,]*(?:\s*만\s*원|원|%)", highlight or ""))
+    norm_base = {re.sub(r"\s+", "", n) for n in nums_base}
+    norm_high = {re.sub(r"\s+", "", n) for n in nums_high}
+    return bool(norm_base & norm_high)
+
+
 def _build_titles(
     short_name: str,
     amount_highlight: str,
     blog_cat: str,
     period_text: str,
     format_id: str,
+    *,
+    short_alias: str = "",
+    search_aliases: Optional[List[str]] = None,
 ) -> List[str]:
-    """포맷별로 대표 추천 제목 공식이 달라지도록 검색형 제목 생성"""
+    """실제 유입 검색어(생활 별칭) + 핵심 숫자를 앞쪽에 배치하고 단어 중복을 없앤 검색형 제목 생성"""
+    base_name = (short_alias or short_name).strip()
+    if len(base_name) > 26:
+        # 너무 긴 공식 명칭은 앞쪽 핵심 구절 위주로 간결화
+        base_name = re.split(r"\s*·\s*", base_name)[0].strip()
+
+    aliases = [a.strip() for a in (search_aliases or []) if a and a.strip()]
+    lead_alias = ""
+    for a in aliases:
+        if re.sub(r"\s+", "", a).lower() not in re.sub(r"\s+", "", base_name).lower():
+            lead_alias = a
+            break
+
+    dup_num = _has_overlapping_number(base_name, amount_highlight)
     has_deadline = any(k in period_text for k in ["까지", "~", "마감", "분기", "절기"])
-    t_qa = f"{short_name} 신청 조건과 대상은? {amount_highlight} 받는 방법 정리"
-    t_step = f"{short_name} 온라인 신청 방법과 자격 기준 ({amount_highlight})"
+
+    if dup_num:
+        t_qa = f"{base_name}, 자격 조건과 온라인 신청 방법 한눈에 정리"
+        t_step = f"{base_name} 신청 순서와 사용처 · 주의사항 총정리"
+        t_brief = (
+            f"{lead_alias} 찾는다면? {base_name} 조건·신청 방법 정리"
+            if lead_alias
+            else f"{base_name} 자격 기준부터 접수 절차까지 핵심 정리"
+        )
+    else:
+        t_qa = f"{amount_highlight}, {base_name} 자격 조건과 신청 방법"
+        t_step = f"{base_name} 온라인 신청 방법과 자격 기준 ({amount_highlight})"
+        t_brief = (
+            f"{lead_alias} ({base_name}) {amount_highlight} · 신청 순서 정리"
+            if lead_alias
+            else f"{base_name} 자격 요건부터 {amount_highlight} 지급 기준 정리"
+        )
+
     t_check = (
-        f"{short_name} 신청 기간 놓치지 마세요, 대상 조회부터 접수 순서까지"
+        f"{base_name} 신청 기간 놓치지 마세요, 대상 조회부터 접수까지"
         if has_deadline
-        else f"놓치기 쉬운 {short_name}, {amount_highlight} 대상 조회와 신청 순서"
+        else f"놓치기 쉬운 {base_name}, 대상 조회와 온라인 신청 순서"
     )
-    t_brief = f"{short_name} 자격 요건부터 {amount_highlight} 지급 기준까지 한눈에 정리"
 
     ordered_map = {
-        "F1_QA": [t_qa, t_step, t_check],
+        "F1_QA": [t_qa, t_brief, t_step],
         "F2_STEP_GUIDE": [t_step, t_brief, t_qa],
-        "F3_CHECKLIST": [t_check, t_qa, t_step],
-        "F4_BRIEFING": [t_brief, t_step, t_check],
-        "F5_TIMING_TIP": [t_check, t_brief, t_qa],
+        "F3_CHECKLIST": [t_check, t_qa, t_brief],
+        "F4_BRIEFING": [t_brief, t_qa, t_step],
+        "F5_TIMING_TIP": [t_qa, t_check, t_brief],
     }
-    return ordered_map.get(format_id, [t_qa, t_step, t_check])
+    return ordered_map.get(format_id, [t_qa, t_brief, t_step])
 
 
-def _build_hashtags(short_name: str, org: str, blog_cat: str, region_label: str) -> List[str]:
-    """주제·카테고리와 실제로 일치하는 태그만 생성"""
+def _build_hashtags(
+    short_name: str,
+    org: str,
+    blog_cat: str,
+    region_label: str,
+    search_aliases: Optional[List[str]] = None,
+) -> List[str]:
+    """실제 유입 검색어(별칭)를 최우선으로 배치하고 주제·카테고리와 일치하는 태그만 생성"""
     tags: List[str] = []
 
     def add(raw: str) -> None:
         cleaned = re.sub(r"[^가-힣a-zA-Z0-9]", "", FORBIDDEN_IMG_TOKENS_RE.sub("", raw or ""))
         if len(cleaned) >= 2 and f"#{cleaned}" not in tags:
             tags.append(f"#{cleaned}")
+
+    # 1순위: 실제 검색 유입이 검증된 생활 별칭·롱테일 키워드
+    for alias in (search_aliases or []):
+        add(alias)
 
     add(short_name)
     for token in re.split(r"[·/\s]+", short_name):
@@ -485,6 +535,7 @@ def _render_body_by_format(
     hashtag_str: str,
     today_str: str,
     ai_sections: Optional[Dict[str, str]] = None,
+    search_aliases: Optional[List[str]] = None,
 ) -> str:
     """5가지 서로 다른 글 뼈대·문체·표 배치로 충실한 분량(공백 제외 1,600~2,300자 수준)의 본문을 생성한다."""
     esc = lambda s: html.escape(str(s or ""), quote=True)
@@ -579,6 +630,20 @@ def _render_body_by_format(
             vkey + ":" + format_id,
         )
     )
+    # 실제 검색 유입 별칭이 도입부에 없으면 자연스럽게 1문장 녹여내어 검색 매칭률 강화
+    alias_mentions = [
+        a.strip()
+        for a in (search_aliases or [])
+        if a and a.strip() and a.strip() not in intro_html and a.strip() not in short_name
+    ][:2]
+    if alias_mentions:
+        quoted = " · ".join(f"<strong>'{esc(a)}'</strong>" for a in alias_mentions)
+        alias_line = (
+            f"실제 검색할 때는 흔히 {quoted} 등으로 많이 찾아보시는 내용이에요."
+            if is_polite
+            else f"실제 검색 시에는 흔히 {quoted} 등으로 많이 조회되는 핵심 정보입니다."
+        )
+        intro_html = f"{intro_html}<br>{alias_line}"
     t_comm_html = nl2br(ai_sections["target_comment"]) if ai_sections else nl2br(guides["qual_deep"])
     b_comm_html = nl2br(ai_sections["benefit_comment"]) if ai_sections else nl2br(guides["benefit_deep"])
     p_comm_html = nl2br(ai_sections["prep_comment"]) if ai_sections else nl2br(guides["prep_deep"])
@@ -931,12 +996,22 @@ def build_blog_package_for_today(
     period_text = chosen["apply_period_text"]
     detail_url = chosen["url"]
     apply_url = chosen.get("apply_url") or detail_url
+    search_aliases = list(chosen.get("search_aliases") or [])
+    short_alias = str(chosen.get("short_alias") or "").strip()
 
     blog_cat = map_blog_category(chosen["category"], raw_title)
     amount_highlight = _extract_short_amount(benefit_text)
     format_id, theme_id = _pick_next_rotation(history, ref_today, bid)
 
-    titles = _build_titles(short_name, amount_highlight, blog_cat, period_text, format_id)
+    titles = _build_titles(
+        short_name,
+        amount_highlight,
+        blog_cat,
+        period_text,
+        format_id,
+        short_alias=short_alias,
+        search_aliases=search_aliases,
+    )
 
     BLOG_DIR.mkdir(parents=True, exist_ok=True)
     IMG_DIR.mkdir(parents=True, exist_ok=True)
@@ -984,7 +1059,7 @@ def build_blog_package_for_today(
     thumb_b64 = _encode_png_base64(thumb_path)
     info_b64 = _encode_png_base64(info_path)
 
-    hashtags = _build_hashtags(short_name, org, blog_cat, region_label)
+    hashtags = _build_hashtags(short_name, org, blog_cat, region_label, search_aliases=search_aliases)
     hashtag_str = " ".join(hashtags)
 
     ai_sections = _try_gemini_custom_sections(
@@ -1015,6 +1090,7 @@ def build_blog_package_for_today(
         hashtag_str=hashtag_str,
         today_str=today_str,
         ai_sections=ai_sections,
+        search_aliases=search_aliases,
     )
 
     esc = lambda s: html.escape(str(s or ""), quote=True)

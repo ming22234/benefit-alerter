@@ -205,6 +205,8 @@ def pick_candidates(
             priority_score += 8
         if item.id.startswith("seed_"):
             priority_score += 6  # 검증된 시드 공고 정보 품질 우대
+        if item.search_aliases:
+            priority_score += 4  # 실제 유입 검색어(롱테일·별칭)가 검증된 주제 우대
         if is_narrow_local:
             priority_score -= 35
 
@@ -230,6 +232,8 @@ def pick_candidates(
                 "apply_period_text": item.apply_period_text.replace("수원시 ", ""),
                 "url": item.url,
                 "apply_url": item.apply_url,
+                "search_aliases": list(item.search_aliases or []),
+                "short_alias": item.short_alias or "",
                 "score": priority_score,
             }
         )

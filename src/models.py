@@ -20,6 +20,8 @@ class BenefitItem:
     url: str = ""
     apply_url: str = ""
     expected_months: List[int] = field(default_factory=list)
+    search_aliases: List[str] = field(default_factory=list)
+    short_alias: str = ""
     is_priority: bool = False
     is_news: bool = False
     d_day: Optional[int] = None
