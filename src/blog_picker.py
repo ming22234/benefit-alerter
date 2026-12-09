@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set, Tuple
 from src.collectors.gov24_api import collect_gov24_benefits
 from src.collectors.seed_collector import collect_seed_benefits
 from src.collectors.web_scrapers import (
@@ -121,7 +121,7 @@ def _recent_history_sets(
     history: List[Dict[str, Any]],
     today: date,
     cooldown_days: int = REPOST_COOLDOWN_DAYS,
-) -> tuple[Set[str], Set[str]]:
+) -> Tuple[Set[str], Set[str]]:
     blocked_ids: Set[str] = set()
     blocked_keys: Set[str] = set()
     for row in history:

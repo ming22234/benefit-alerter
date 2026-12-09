@@ -210,3 +210,51 @@ def test_sanitize_image_name_strips_ai_and_gemini_tokens():
     assert sanitize_image_name("Gemini_Generated_Image") == "card"
 
 
+def test_thumbnail_and_infographic_never_truncate_with_ellipsis(tmp_path: Path):
+    from PIL import ImageDraw
+    from src.blog_image_generator import FONT_BOLD, _fit_title_lines, _fit_wrapped_lines
+
+    probe = ImageDraw.Draw(Image.new("RGB", (900, 900)))
+    long_titles = [
+        "어카운트인포 숨은 휴면예금 · 카드포인트 현금화 통합조회",
+        "자동차 미환급 지역개발채권 · 도시철도채권 환급금 조회",
+        "건강보험 본인부담상한제 초과 의료비 환급금 조회",
+        "선택약정 25% 통신비 요금할인 대상 조회 및 신청",
+    ]
+    for title in long_titles:
+        fnt, _, lines = _fit_title_lines(probe, title, FONT_BOLD, 744)
+        joined = " ".join(lines)
+        assert "…" not in joined
+        assert "..." not in joined
+        assert len(lines) <= 2
+        for ln in lines:
+            assert probe.textlength(ln, font=fnt) <= 744
+
+    long_benefit = (
+        "혜택: 1년 이상 미사용 소액 비활동성 계좌 잔액 이전·해지 및 "
+        "전 카드사 잔여 포인트 수수료 없이 한 번에 현금 입금"
+    )
+    f_chk, _, chk_lines = _fit_wrapped_lines(probe, long_benefit, FONT_BOLD, 632, max_lines=2)
+    assert "…" not in " ".join(chk_lines)
+    assert "..." not in " ".join(chk_lines)
+    assert len(chk_lines) <= 2
+
+    out_thumb = tmp_path / "long_thumb.png"
+    generate_benefit_thumbnail(
+        out_path=out_thumb,
+        badge_text="폰·행정 · 전국 공통",
+        title_line1=long_titles[0],
+        highlight_line2="수수료 무료 현금 입금",
+        sub_title="지원 대상 · 혜택 범위 · 온라인 신청 핵심 정리",
+        check_items=[
+            "대상: 국내 은행·증권·저축은행 계좌 및 신용·체크카드 보유 성인 누구나",
+            long_benefit,
+            "주관: 금융결제원 (계좌정보통합관리서비스)",
+        ],
+        footer_text="신청일정: 연중 상시 온라인(payinfo.or.kr)·모바일 앱 조회 및 즉시 입금",
+    )
+    with Image.open(out_thumb) as im:
+        assert im.size == (900, 900)
+
+
+

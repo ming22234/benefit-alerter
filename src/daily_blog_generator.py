@@ -82,18 +82,25 @@ def _encode_png_base64(path: Path) -> str:
 
 
 def _extract_short_amount(summary: str) -> str:
+    txt = summary or ""
     m = re.search(
         r"((?:연\s*|월\s*)?(?:최대\s*)?\d[\d,]*\s*(?:만\s*원|원)|\d{1,2}\s*~\s*\d{1,2}%|\d{1,3}%)",
-        summary or "",
+        txt,
     )
     if m:
         val = re.sub(r"\s+", " ", m.group(1)).strip()
-        if "%" in val and "할인" in (summary or ""):
+        if "%" in val and "할인" in txt:
             return f"{val} 요금 할인"
-        if "%" in val and "환급" in (summary or ""):
+        if "%" in val and "환급" in txt:
             return f"{val} 환급 혜택"
         return f"{val} 지원 혜택"
-    if "무료" in (summary or ""):
+    if "현금 입금" in txt or "포인트" in txt:
+        return "수수료 무료 현금 입금"
+    if "환급" in txt:
+        return "숨은 환급금 즉시 조회"
+    if "신분증" in txt or "법적 효력" in txt:
+        return "스마트폰 간편 발급"
+    if "무료" in txt:
         return "전액 무료 지원"
     return "핵심 지원 혜택"
 
