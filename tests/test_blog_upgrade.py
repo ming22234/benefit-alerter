@@ -163,6 +163,9 @@ def test_five_formats_and_themes_rotate_without_consecutive_repeats(tmp_path: Pa
         # 본문(#blog-body) 분량 검증: 공백 제외 최소 1,400자 이상 풍부한 본문인지 확인
         body_node = soup.find(id="blog-body")
         assert body_node is not None
+        # 네이버 스마트에디터 ONE 복붙 시 글자 뒤 배경 얼룩을 유발하는 div/blockquote 박스 미사용 검증
+        assert body_node.find("div") is None, f"{pkg['format_id']} 본문에 네이버 비호환 <div> 박스 포함"
+        assert body_node.find("blockquote") is None, f"{pkg['format_id']} 본문에 네이버 비호환 <blockquote> 포함"
         body_text = body_node.get_text(" ")
         non_space_len = len(re.sub(r"\s+", "", body_text))
         assert non_space_len >= 1400, f"{pkg['format_id']} 본문 길이 부족: 공백 제외 {non_space_len}자"

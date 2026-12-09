@@ -554,17 +554,21 @@ def _render_body_by_format(
     )
 
     primary_link = apply_url or detail_url
-    secondary_row = (
-        f'• 상세 공고 : <a href="{esc(detail_url)}" target="_blank" style="color:#475569; text-decoration:underline;">주관 기관 안내 페이지 보기</a><br>'
+    secondary_tr = (
+        f'<tr><td style="width:26%; background-color:#f8fafc; padding:11px 14px; border:1px solid #cbd5e1; font-weight:bold;">상세 공고</td>'
+        f'<td style="padding:11px 14px; border:1px solid #cbd5e1;"><a href="{esc(detail_url)}" target="_blank" style="color:#475569; text-decoration:underline;">주관 기관 안내 페이지 보기</a></td></tr>'
         if detail_url and detail_url != primary_link
         else ""
     )
     link_card = f"""
-    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:18px 22px; margin:22px 0; font-size:15px; line-height:1.85;">
-      <strong>공식 안내 및 온라인 신청 창구</strong><br>
-      • 주관 기관 : {esc(org)} ({esc(region_label)})<br>
-      {secondary_row}• 신청 창구 : <a href="{esc(primary_link)}" target="_blank" style="color:#2563eb; font-weight:bold;">공식 홈페이지 바로가기</a>
-    </div>
+    <table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:15px;">
+      <tbody>
+        <tr><td colspan="2" style="background-color:#1e293b; color:#ffffff; padding:11px 14px; border:1px solid #cbd5e1; font-weight:bold;">공식 안내 및 온라인 신청 창구</td></tr>
+        <tr><td style="width:26%; background-color:#f8fafc; padding:11px 14px; border:1px solid #cbd5e1; font-weight:bold;">주관 기관</td><td style="padding:11px 14px; border:1px solid #cbd5e1;">{esc(org)} ({esc(region_label)})</td></tr>
+        {secondary_tr}
+        <tr><td style="width:26%; background-color:#f8fafc; padding:11px 14px; border:1px solid #cbd5e1; font-weight:bold;">신청 창구</td><td style="padding:11px 14px; border:1px solid #cbd5e1;"><a href="{esc(primary_link)}" target="_blank" style="color:#2563eb; font-weight:bold;">공식 홈페이지 바로가기</a></td></tr>
+      </tbody>
+    </table>
     """
 
     intro_html = nl2br(ai_sections["intro"]) if ai_sections else nl2br(
@@ -598,17 +602,22 @@ def _render_body_by_format(
     <p style="font-size:16px; line-height:1.9;">{intro_html}</p>
     <br>
     <h3 style="font-size:19px; color:#1e293b; border-bottom:2px solid #3b82f6; padding-bottom:8px;">Q1. 누가 신청할 수 있나요? (지원 자격과 세부 기준)</h3>
-    <div style="background:#eff6ff; border-radius:12px; padding:16px 20px; margin:14px 0; font-size:16px; line-height:1.85;">
-      <strong>핵심 지원 대상</strong><br>{esc(target_text)}<br>
-      <span style="font-size:14px; color:#475569;">• 적용 지역 : {esc(region_label)} / 주관 기관 : {esc(org)}</span>
-    </div>
+    <table style="width:100%; border-collapse:collapse; margin:14px 0; font-size:15px;">
+      <tbody>
+        <tr><td style="width:26%; background-color:#eff6ff; padding:11px 14px; border:1px solid #bfdbfe; font-weight:bold;">핵심 지원 대상</td><td style="padding:11px 14px; border:1px solid #bfdbfe;"><strong>{esc(target_text)}</strong></td></tr>
+        <tr><td style="background-color:#eff6ff; padding:11px 14px; border:1px solid #bfdbfe; font-weight:bold;">적용 지역</td><td style="padding:11px 14px; border:1px solid #bfdbfe;">{esc(region_label)}</td></tr>
+        <tr><td style="background-color:#eff6ff; padding:11px 14px; border:1px solid #bfdbfe; font-weight:bold;">주관 기관</td><td style="padding:11px 14px; border:1px solid #bfdbfe;">{esc(org)}</td></tr>
+      </tbody>
+    </table>
     <p style="font-size:16px; line-height:1.9;">{t_comm_html}</p>
     {info_block}
     <h3 style="font-size:19px; color:#1e293b; border-bottom:2px solid #3b82f6; padding-bottom:8px;">Q2. 어떤 혜택을 얼마나 받게 되나요?</h3>
     <p style="font-size:16px; line-height:1.9;">자격 요건을 충족해 대상자로 확인되면 받을 수 있는 핵심 지원 내용은 아래와 같아요.</p>
-    <blockquote style="margin:14px 0; padding:16px 20px; border-left:4px solid #10b981; background:#f0fdf4; font-size:16px; line-height:1.85;">
-      <strong>{esc(benefit_text)}</strong>
-    </blockquote>
+    <table style="width:100%; border-collapse:collapse; margin:14px 0; font-size:15px;">
+      <tbody>
+        <tr><td style="width:26%; background-color:#ecfdf5; padding:12px 14px; border:1px solid #a7f3d0; font-weight:bold;">핵심 지원 혜택</td><td style="padding:12px 14px; border:1px solid #a7f3d0;"><strong>{esc(benefit_text)}</strong></td></tr>
+      </tbody>
+    </table>
     <p style="font-size:16px; line-height:1.9;">{b_comm_html}</p>
     <br>
     <h3 style="font-size:19px; color:#1e293b; border-bottom:2px solid #3b82f6; padding-bottom:8px;">Q3. 온라인 신청 방법과 미리 챙길 준비물은요?</h3>
@@ -712,12 +721,14 @@ def _render_body_by_format(
         return f"""
     {thumb_block}
     <p style="font-size:16px; line-height:1.9;">{intro_html}</p>
-    <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:14px; padding:18px 22px; margin:22px 0; font-size:16px; line-height:1.9;">
-      <strong>신청 전 3초 자가진단 체크리스트</strong><br>
-      ✔ <b>대상 조건</b> : {esc(target_text)}<br>
-      ✔ <b>적용 지역</b> : {esc(region_label)} ({esc(org)})<br>
-      ✔ <b>접수 일정</b> : {esc(period_text)}
-    </div>
+    <table style="width:100%; border-collapse:collapse; margin:22px 0; font-size:15px;">
+      <tbody>
+        <tr><td colspan="2" style="background-color:#fef3c7; color:#78350f; padding:11px 14px; border:1px solid #fcd34d; font-weight:bold;">신청 전 3초 자가진단 체크리스트</td></tr>
+        <tr><td style="width:26%; background-color:#fffbeb; padding:11px 14px; border:1px solid #fcd34d; font-weight:bold;">✔ 대상 조건</td><td style="padding:11px 14px; border:1px solid #fcd34d;">{esc(target_text)}</td></tr>
+        <tr><td style="background-color:#fffbeb; padding:11px 14px; border:1px solid #fcd34d; font-weight:bold;">✔ 적용 지역</td><td style="padding:11px 14px; border:1px solid #fcd34d;">{esc(region_label)} ({esc(org)})</td></tr>
+        <tr><td style="background-color:#fffbeb; padding:11px 14px; border:1px solid #fcd34d; font-weight:bold;">✔ 접수 일정</td><td style="padding:11px 14px; border:1px solid #fcd34d;"><strong>{esc(period_text)}</strong></td></tr>
+      </tbody>
+    </table>
     <h3 style="font-size:19px; color:#7c2d12; border-left:5px solid #ea580c; padding-left:12px;">내 조건이 맞는지 어떻게 따져보면 좋을까요?</h3>
     <p style="font-size:16px; line-height:1.9;">{t_comm_html}</p>
     <br>
@@ -736,11 +747,16 @@ def _render_body_by_format(
     {link_card}
     <h3 style="font-size:19px; color:#7c2d12; border-left:5px solid #ea580c; padding-left:12px;">신청 전 놓치기 쉬운 주의사항 &amp; FAQ</h3>
     <p style="font-size:16px; line-height:1.9;">{c_comm_html}</p>
-    <div style="background:#f8fafc; border-radius:12px; padding:16px 20px; margin:14px 0; font-size:15px; line-height:1.85;">
-      <strong>Q. {faq1_q}</strong><br>{faq1_a}<br><br>
-      <strong>Q. {faq2_q}</strong><br>{faq2_a}<br><br>
+    <p style="font-size:16px; line-height:1.9;">
+      <strong>Q. {faq1_q}</strong><br>{faq1_a}
+    </p>
+    <p style="font-size:16px; line-height:1.9;">
+      <strong>Q. {faq2_q}</strong><br>{faq2_a}
+    </p>
+    <p style="font-size:16px; line-height:1.9;">
       <strong>Q. {faq3_q}</strong><br>{faq3_a}
-    </div>
+    </p>
+    <br>
     <p style="font-size:16px; line-height:1.9;">{closing_html}</p>
     <br>
     <p style="font-size:14px; color:#64748b;">{esc(hashtag_str)}</p>
@@ -758,12 +774,14 @@ def _render_body_by_format(
         )
         return f"""
     {thumb_block}
-    <div style="background:#f1f5f9; border-radius:12px; padding:18px 22px; margin:0 0 22px 0; font-size:15px; line-height:1.85;">
-      <strong>핵심 3줄 요약 노트</strong><br>
-      1. <b>지원 대상</b> : {esc(target_text)} ({esc(region_label)})<br>
-      2. <b>핵심 혜택</b> : {esc(benefit_text)}<br>
-      3. <b>신청 일정</b> : {esc(period_text)}
-    </div>
+    <table style="width:100%; border-collapse:collapse; margin:0 0 22px 0; font-size:15px;">
+      <tbody>
+        <tr><td colspan="2" style="background-color:#1e293b; color:#ffffff; padding:11px 14px; border:1px solid #cbd5e1; font-weight:bold;">핵심 3줄 요약 노트</td></tr>
+        <tr><td style="width:26%; background-color:#f8fafc; padding:11px 14px; border:1px solid #cbd5e1; font-weight:bold;">1. 지원 대상</td><td style="padding:11px 14px; border:1px solid #cbd5e1;">{esc(target_text)} ({esc(region_label)})</td></tr>
+        <tr><td style="background-color:#f8fafc; padding:11px 14px; border:1px solid #cbd5e1; font-weight:bold;">2. 핵심 혜택</td><td style="padding:11px 14px; border:1px solid #cbd5e1;"><strong>{esc(benefit_text)}</strong></td></tr>
+        <tr><td style="background-color:#f8fafc; padding:11px 14px; border:1px solid #cbd5e1; font-weight:bold;">3. 신청 일정</td><td style="padding:11px 14px; border:1px solid #cbd5e1;">{esc(period_text)}</td></tr>
+      </tbody>
+    </table>
     <p style="font-size:16px; line-height:1.9;">{intro_html}</p>
     <br>
     <h3 style="font-size:19px; color:#0f172a;">1) 수혜 자격 및 세부 판정 기준</h3>
