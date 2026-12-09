@@ -199,6 +199,16 @@
       "format_id": "F2_STEP_GUIDE",
       "theme_id": "warm_cream",
       "blog_category": "건강·접종"
+    },
+    {
+      "date": "2026-12-09",
+      "id": "seed_account_info_dormant",
+      "title": "어카운트인포 숨은 휴면예금 · 카드포인트 현금화 통합조회",
+      "norm_key": "어카운트인포숨은휴면예금카드포인트현",
+      "file": "blog_posts/2026-12-09_어카운트인포-숨은-휴면예금-카드포인트-현.html",
+      "format_id": "F4_BRIEFING",
+      "theme_id": "navy_editorial",
+      "blog_category": "폰·행정"
     }
   ]
 }
