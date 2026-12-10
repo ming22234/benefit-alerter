@@ -209,6 +209,16 @@
       "format_id": "F4_BRIEFING",
       "theme_id": "navy_editorial",
       "blog_category": "폰·행정"
+    },
+    {
+      "date": "2026-12-10",
+      "id": "seed_haetsal_youth_time",
+      "title": "햇살론유스 신청 가능 시간 · 케이뱅크·기업·신한 심사 기간 및 한도 정리",
+      "norm_key": "햇살론유스가능시간케이뱅크기업신한심",
+      "file": "blog_posts/2026-12-10_햇살론유스-신청-가능-시간-케이뱅크-기업.html",
+      "format_id": "F2_STEP_GUIDE",
+      "theme_id": "forest_mint",
+      "blog_category": "돈·지원금"
     }
   ]
 }
