@@ -219,6 +219,16 @@
       "format_id": "F2_STEP_GUIDE",
       "theme_id": "forest_mint",
       "blog_category": "돈·지원금"
+    },
+    {
+      "date": "2026-12-11",
+      "id": "seed_car_tax_prepay",
+      "title": "자동차세 연납 할인 신청 기간 · 위택스 이택스 카드 무이자 납부 방법",
+      "norm_key": "자동차세연납할인기간위택스이택스카드",
+      "file": "blog_posts/2026-12-11_자동차세-연납-할인-신청-기간-위택스-이.html",
+      "format_id": "F3_CHECKLIST",
+      "theme_id": "warm_cream",
+      "blog_category": "살림·생활"
     }
   ]
 }
