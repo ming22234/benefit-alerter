@@ -229,6 +229,16 @@
       "format_id": "F3_CHECKLIST",
       "theme_id": "warm_cream",
       "blog_category": "살림·생활"
+    },
+    {
+      "date": "2026-12-12",
+      "id": "seed_kua_type_compare",
+      "title": "국민취업지원제도 1유형 2유형 차이 · 월 50만 원 지급일 · 구직활동 인정 기준",
+      "norm_key": "국민취업제도1유형2유형차이월50만",
+      "file": "blog_posts/2026-12-12_국민취업지원제도-1유형-2유형-차이-월.html",
+      "format_id": "F4_BRIEFING",
+      "theme_id": "slate_royal",
+      "blog_category": "돈·지원금"
     }
   ]
 }
