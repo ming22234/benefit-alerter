@@ -239,6 +239,16 @@
       "format_id": "F4_BRIEFING",
       "theme_id": "slate_royal",
       "blog_category": "돈·지원금"
+    },
+    {
+      "date": "2026-12-13",
+      "id": "seed_pregnancy_voucher_usage",
+      "title": "국민행복카드 바우처 잔액 조회 · 사용처(약국·조리원) · 쌍둥이 추가 지원",
+      "norm_key": "국민행복카드바우처잔액사용처쌍둥이",
+      "file": "blog_posts/2026-12-13_국민행복카드-바우처-잔액-조회-사용처-쌍.html",
+      "format_id": "F1_QA",
+      "theme_id": "forest_mint",
+      "blog_category": "건강·접종"
     }
   ]
 }
