@@ -249,6 +249,16 @@
       "format_id": "F1_QA",
       "theme_id": "forest_mint",
       "blog_category": "건강·접종"
+    },
+    {
+      "date": "2026-12-14",
+      "id": "seed_free_large_appliance_pickup",
+      "title": "대형 폐가전 무상방문수거 신청 방법 · 품목 기준 · 소형가전 5개 무료 배출",
+      "norm_key": "대형폐가전무상방문수거품목기준소형가",
+      "file": "blog_posts/2026-12-14_대형-폐가전-무상방문수거-신청-방법-품목.html",
+      "format_id": "F3_CHECKLIST",
+      "theme_id": "navy_editorial",
+      "blog_category": "살림·생활"
     }
   ]
 }
