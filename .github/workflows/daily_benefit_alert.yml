@@ -1,10 +1,8 @@
 name: Daily Benefit Alert Bot
 
 on:
-  schedule:
-    # 매일 오후 12:47 KST (UTC 03:47) — 정각(:00) GitHub 크론 병목 회피하여 오후 1시 전후 정시 도착
-    - cron: '47 3 * * *'
-  workflow_dispatch: # GitHub 웹/CLI에서 수동 즉시 실행 가능
+  # 외부 크론(cron-job.org)에서 매일 13:00 KST에 workflow_dispatch API로 정시 트리거
+  workflow_dispatch: # GitHub 웹/CLI/외부 크론에서 즉시 실행 가능
 
 permissions:
   contents: write
