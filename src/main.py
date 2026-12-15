@@ -9,11 +9,9 @@ from src.collectors.web_scrapers import (
     scrape_wevity_scholarships_and_support,
 )
 from src.config_loader import load_config
-from src.daily_blog_generator import build_blog_package_for_today
 from src.filter import filter_and_classify_benefits
 from src.notifier import (
     format_daily_briefing,
-    send_telegram_blog_package,
     send_telegram_message,
 )
 
@@ -65,9 +63,7 @@ def main() -> None:
     briefing_text = format_daily_briefing(classified, config)
     sent = send_telegram_message(briefing_text, preview_path=PREVIEW_PATH)
 
-    # 매일 혜택 브리핑 발송 후, 신규 주제가 있을 때만 오늘의 블로그 원고(.html + 이미지 2장) 생성 및 발송
-    blog_pkg = build_blog_package_for_today()
-    blog_sent = send_telegram_blog_package(blog_pkg) if blog_pkg else False
+    # 블로그 원고는 기계적 자동 생성 대신 Antigravity에서 직접 심층 작성·발송하므로 여기서는 브리핑만 전송합니다.
 
     for item in classified.newly_opened:
         seen_ids.add(item.id)
