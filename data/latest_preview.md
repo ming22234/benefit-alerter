@@ -1,13 +1,20 @@
-📢 <b>[2026-12-14 내 맞춤 혜택 브리핑]</b>
+📢 <b>[2026-12-15 내 맞춤 혜택 브리핑]</b>
 👤 기준: <b>만 32세 · 경기 수원시 영통구</b> (+전국 공통)
 ────────────────────
+
+🔥 <b>1. 오늘 새로 추가된 혜택 (1건)</b>
+
+<b>1. [민간·장학/대외] 한국AI융합사회복지평생교육협회 자원봉사자(경기북부) 모집 신규</b> <a href="https://www.wevity.com/?c=find&amp;s=1&amp;gub=1&amp;gbn=view&amp;gp=1&amp;ix=112929">[📄상세·신청페이지]</a>
+• 🎯 <b>대상</b>: 한국AI융합사회복지평생교육협회 모집 대상자 (대학생·청년·성인 등 상세 공고 확인)
+• 💰 <b>혜택</b>: 한국AI융합사회복지평생교육협회 자원봉사자(경기북부) 모집 신규 참가 및 지원 혜택
+• 🗓 <b>기간</b>: 마감 D-47 접수예정 (D-47)
 
 📌 <b>3. 지금 바로 신청 가능한 혜택 (42건)</b>
 
 <b>1. [살림·생활] 에너지바우처 (동절기 난방비·하절기 냉방비 지원)</b> <a href="https://www.energyv.or.kr">[📄상세안내]</a> <a href="https://www.bokjiro.go.kr">[⚡신청창구]</a>
 • 🎯 <b>대상</b>: 소득기준(생계·의료·주거·교육급여 수급자) 및 세대원 특성기준(노인·영유아·장애인·임산부 등) 충족 가구
 • 💰 <b>혜택</b>: 전기·도시가스·지역난방 요금 차감 또는 등유·LPG·연탄 결제용 바우처 세대원 수별 차등 지급
-• 🗓 <b>기간</b>: 매년 5월 말 ~ 12월 31일 신청 가능 (동절기 바우처 다음 해 5월 말까지 사용) (D-17)
+• 🗓 <b>기간</b>: 매년 5월 말 ~ 12월 31일 신청 가능 (동절기 바우처 다음 해 5월 말까지 사용) (D-16)
 
 <b>2. [청년·적금] 청년도약계좌</b> <a href="https://ylaccount.kinfa.or.kr">[📄상세·신청페이지]</a>
 • 🎯 <b>대상</b>: 만 19~34세 근로·사업소득 청년 (개인소득 연 7,500만 원 이하 &amp; 가구 중위소득 250% 이하)
@@ -87,7 +94,7 @@
 <b>17. [건강·접종] 국가건강검진 무료 대상자 조회 및 연말 검진 예약</b> <a href="https://www.nhis.or.kr">[📄상세·신청페이지]</a>
 • 🎯 <b>대상</b>: 만 20세 이상 건강보험 가입자·피부양자 및 의료급여 수급권자 (짝수해 짝수년생·홀수해 홀수년생, 비사무직 매년)
 • 💰 <b>혜택</b>: 일반건강검진 전액 무료 + 연령별 6대 국가암검진(위·대장·간·유방·자궁경부·폐암) 본인부담 0~10% 지원
-• 🗓 <b>기간</b>: 매년 1월 1일 ~ 12월 31일 (연말 집중 방지를 위해 11월 전 예약 권장, 미수검 시 다음 해 이월 신청 필요) (D-17)
+• 🗓 <b>기간</b>: 매년 1월 1일 ~ 12월 31일 (연말 집중 방지를 위해 11월 전 예약 권장, 미수검 시 다음 해 이월 신청 필요) (D-16)
 
 <b>18. [청년·주거금융] 청년주택드림 청약통장</b> <a href="https://nhuf.molit.go.kr">[📄상세·신청페이지]</a>
 • 🎯 <b>대상</b>: 만 19~34세 무주택 청년 (직전년도 신고소득 연 5,000만 원 이하)
@@ -117,5 +124,4 @@
 • 🗓 <b>기간</b>: 상반기 정기 모집 및 하반기 지자체별 추가 모집
 
 📰 <b>[참고] 최근 발표된 관련 정책 뉴스</b>
-• 의정부, 청년 특수외국어 응시료 지원 신청기간 연장 <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE04VFNPRVgzZWQ5U2hZdEFodWs3RWp0Y3RzOUtmbUtVb3lDQ1hiS3FPWGpVa3RRYmpXZ2M0Rm16aUprZE1Pbl9uSTA4djVuRWhuelliODNHTE9SUTJ5S2thQzFmR0Z6bEVTdm41Z9IBb0FVX3lxTE1TcFBEa1YwSEgwSGxvOU54RjY5M3c2N2J2MWY3MUZJRmRGMlZfNUNHSVRIeU1OT0Z5YlQtYWNRTkFyek8zLS1qbDZrcVRjSmJPa3Nha21ZR1ZpcTlQQng0X1FDc0NZbTQwX2hkSDMtNA?oc=5">[기사↗]</a>
-• 2027년 주거급여 신청 자격과 금액 | 1인 가구 월세 얼마 받나요? <a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE5pc0tkNHF6anhQbmIzQ2d5ZndoXzRoWGdGR0lRNlJhbWNSS1VzbUJ0bWNzTnc0NkdybVZGNUxVVlFYeFpuM3p1Q0I0NkFYdlZZcVk1OGl2MVppTFVkdXZOUE1ucjhFWS1DSVE?oc=5">[기사↗]</a>
+• 성남 청년 만남정책, 6708명 신청에도 예산은 갈림길 <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1qWkpVS3gtT3hxWDZBUjhfNklOd1hCdmZ3dWwxZXJ3Nk92dWswTmRMQm5tSU9KSURCMExFQ1NrbFg4REJ3UkFfcnF4d3Fmd09xM2lVY25HOGhIbDhNYzFBWlN2SmREOUhZYzM4NVozTHrSAXRBVV95cUxPUU13aHgzYzc1bDEwNGFGSXVOYkwxa2dWc2FVMklIQi1MX2Y4eDdpcnJOb3lKWndTcmdDTUVIa0VtUGJHNkpIUG1aQTg5LVQwNlJiajZWaHBnUENScW5CSUIyVjEtZzMyWTFubEI5RElLTW5GTg?oc=5">[기사↗]</a>
