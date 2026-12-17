@@ -1,4 +1,4 @@
-📢 <b>[2026-12-16 내 맞춤 혜택 브리핑]</b>
+📢 <b>[2026-12-17 내 맞춤 혜택 브리핑]</b>
 👤 기준: <b>만 32세 · 경기 수원시 영통구</b> (+전국 공통)
 ────────────────────
 
@@ -7,7 +7,7 @@
 <b>1. [살림·생활] 에너지바우처 (동절기 난방비·하절기 냉방비 지원)</b> <a href="https://www.energyv.or.kr">[📄상세안내]</a> <a href="https://www.bokjiro.go.kr">[⚡신청창구]</a>
 • 🎯 <b>대상</b>: 소득기준(생계·의료·주거·교육급여 수급자) 및 세대원 특성기준(노인·영유아·장애인·임산부 등) 충족 가구
 • 💰 <b>혜택</b>: 전기·도시가스·지역난방 요금 차감 또는 등유·LPG·연탄 결제용 바우처 세대원 수별 차등 지급
-• 🗓 <b>기간</b>: 매년 5월 말 ~ 12월 31일 신청 가능 (동절기 바우처 다음 해 5월 말까지 사용) (D-15)
+• 🗓 <b>기간</b>: 매년 5월 말 ~ 12월 31일 신청 가능 (동절기 바우처 다음 해 5월 말까지 사용) (D-14)
 
 <b>2. [청년·적금] 청년도약계좌</b> <a href="https://ylaccount.kinfa.or.kr">[📄상세·신청페이지]</a>
 • 🎯 <b>대상</b>: 만 19~34세 근로·사업소득 청년 (개인소득 연 7,500만 원 이하 &amp; 가구 중위소득 250% 이하)
@@ -87,7 +87,7 @@
 <b>17. [건강·접종] 국가건강검진 무료 대상자 조회 및 연말 검진 예약</b> <a href="https://www.nhis.or.kr">[📄상세·신청페이지]</a>
 • 🎯 <b>대상</b>: 만 20세 이상 건강보험 가입자·피부양자 및 의료급여 수급권자 (짝수해 짝수년생·홀수해 홀수년생, 비사무직 매년)
 • 💰 <b>혜택</b>: 일반건강검진 전액 무료 + 연령별 6대 국가암검진(위·대장·간·유방·자궁경부·폐암) 본인부담 0~10% 지원
-• 🗓 <b>기간</b>: 매년 1월 1일 ~ 12월 31일 (연말 집중 방지를 위해 11월 전 예약 권장, 미수검 시 다음 해 이월 신청 필요) (D-15)
+• 🗓 <b>기간</b>: 매년 1월 1일 ~ 12월 31일 (연말 집중 방지를 위해 11월 전 예약 권장, 미수검 시 다음 해 이월 신청 필요) (D-14)
 
 <b>18. [청년·주거금융] 청년주택드림 청약통장</b> <a href="https://nhuf.molit.go.kr">[📄상세·신청페이지]</a>
 • 🎯 <b>대상</b>: 만 19~34세 무주택 청년 (직전년도 신고소득 연 5,000만 원 이하)
@@ -115,3 +115,7 @@
 • 🎯 <b>대상</b>: 만 19세 이상 성인 중 기초생활수급자·차상위계층 및 지자체 선발 대상자
 • 💰 <b>혜택</b>: 어학·자격증·취미·디지털 평생교육 강좌 수강료 및 교재비 연 35만 원(우수이용자 최대 70만 원) 지원
 • 🗓 <b>기간</b>: 상반기 정기 모집 및 하반기 지자체별 추가 모집
+
+📰 <b>[참고] 최근 발표된 관련 정책 뉴스</b>
+• [포천소식] 시, 청년 지방행정 체험 참여자 100명 모집 <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5hWDVsTmRfeC0ycmViblBBWDBRY3pGOE04ektsbk9QOHNvWl9MX0hER01xSFN0VDAtNl9OUU1hLWJ2cl96bVJRaVNfal9HY2dkU256MVFxN1ZwdnfSAWBBVV95cUxPVHJVbWVmelJ5V29iLTVTQ3RUNUhQSnNMalJFcHd5dElvYUh2bWpNOWxpUU42VUp5ZWJhM3J5YUtjcTJuUnNyS0I4YURBVnlxdWItZDZ3eFhCdzZLWWZURUU?oc=5">[기사↗]</a>
+• 경기도기숙사, 2027년도 상반기 정기 입사생 84명 모집 <a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE92cTNEd3g2ODVaZW5tNTM0a1JOd0M1a2o3eERvd0phSlVrcFNLSmtRbXJVdlpOOEY2VjByQk5nc3RxMy1kZ3R1bnY3ZnFuYzc2YXRoTGlERjNwQ1l6VE9PbFEwLS1zQQ?oc=5">[기사↗]</a>
